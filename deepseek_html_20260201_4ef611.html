@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جل كريسين | ارتاح من ألم المفاصل من أول استخدام</title>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💜</text></svg>">
+    <style>
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        :root {
+            --primary: #8A2BE2;
+            --primary-dark: #7B1FA2;
+            --secondary: #4CAF50;
+            --accent: #FF6B6B;
+            --light: #F8F9FA;
+            --dark: #2C3E50;
+            --gray: #6C757D;
+            --border: #E0E0E0;
+        }
+        
+        body {
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            width: 100%;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.4));
+        }
+        
+        .hero-image {
+            width: 100%;
+            height: 70vh;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 25px 20px;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+            line-height: 1.3;
+        }
+        
+        .hero-description {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .price-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .price-main {
+            background: var(--accent);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 2rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .price-old {
+            text-decoration: line-through;
+            color: #ccc;
+            font-size: 1.4rem;
+        }
+        
+        .trust-badges {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        /* CTA Button */
+        .cta-button {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(45deg, var(--primary), var(--primary-dark));
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 25px 0;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(138, 43, 226, 0.4);
+            animation: pulse 2s infinite;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(138, 43, 226, 0.6);
+        }
+        
+        /* Order Form */
+        .order-form {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid var(--border);
+            display: none;
+        }
+        
+        .form-title {
+            text-align: center;
+            color: var(--dark);
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border 0.3s;
+            background: white;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.1);
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, var(--secondary), #45a049);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            animation: pulse-green 2s infinite;
+        }
+        
+        /* Content Sections */
+        .section {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .section-title {
+            text-align: center;
+            color: var(--dark);
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 40%;
+            width: 20%;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        .content-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            display: block;
+        }
+        
+        .benefit-list {
+            list-style: none;
+            padding-right: 20px;
+        }
+        
+        .benefit-list li {
+            margin-bottom: 15px;
+            padding-right: 30px;
+            position: relative;
+            font-size: 1.1rem;
+        }
+        
+        .benefit-list li:before {
+            content: "✓";
+            position: absolute;
+            right: 0;
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        /* Testimonials */
+        .testimonial {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-right: 4px solid var(--primary);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .testimonial-author {
+            color: var(--primary);
+            font-weight: bold;
+            text-align: left;
+        }
+        
+        .testimonial-location {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Add Comment */
+        .add-comment-btn {
+            background: var(--light);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 15px;
+            border-radius: 10px;
+            width: 100%;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 20px 0;
+            transition: all 0.3s;
+        }
+        
+        .add-comment-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .comment-form {
+            display: none;
+        }
+        
+        /* Offer Section */
+        .offer-section {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 30px 25px;
+            border-radius: 15px;
+            margin: 40px 0;
+            text-align: center;
+        }
+        
+        .offer-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .pricing-card {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .pricing-card.featured {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.05);
+        }
+        
+        .pricing-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        .pricing-card .price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #FFD700;
+        }
+        
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 8px 20px rgba(138, 43, 226, 0.4); }
+            50% { transform: scale(1.02); box-shadow: 0 10px 25px rgba(138, 43, 226, 0.6); }
+            100% { transform: scale(1); box-shadow: 0 8px 20px rgba(138, 43, 226, 0.4); }
+        }
+        
+        @keyframes pulse-green {
+            0% { transform: scale(1); box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4); }
+            50% { transform: scale(1.02); box-shadow: 0 7px 18px rgba(76, 175, 80, 0.6); }
+            100% { transform: scale(1); box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4); }
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: var(--dark);
+            color: white;
+            margin-top: 40px;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero-image {
+                height: 60vh;
+            }
+            
+            .price-main {
+                font-size: 1.6rem;
+            }
+            
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-card.featured {
+                transform: none;
+            }
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: center;
+            display: none;
+        }
+        
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <img src="https://3000-i24hjq463i98feftudkkh-a0f8a28e.us1.manus.computer/image-1.jpg" 
+             alt="جل كريسين للمفاصل" 
+             class="hero-image">
+        
+        <div class="hero-overlay">
+            <h1>ارتاح من ألم المفاصل من أول استخدام</h1>
+            <p class="hero-description">جل مساج طبيعي بامتصاص سريع وتبريد فوري يريح المفاصل خلال دقائق</p>
+            
+            <div class="price-section">
+                <div class="price-main">109 ر.س</div>
+                <div class="price-old">179 ر.س</div>
+            </div>
+            
+            <div class="trust-badges">
+                <div class="badge">🚚 التوصيل مجاني</div>
+                <div class="badge">💰 الدفع عند الاستلام</div>
+                <div class="badge">⚡ شحن سريع</div>
+            </div>
+            
+            <button class="cta-button" onclick="scrollToOrder()">اطلب الآن</button>
+        </div>
+    </section>
+
+    <!-- Order Form -->
+    <div class="container">
+        <div class="order-form" id="orderForm">
+            <h2 class="form-title">اكتب بياناتك ووصلك خلال 48 ساعة</h2>
+            
+            <div id="successMessage" class="success-message">
+                ✅ تم تأكيد طلبك بنجاح! راح نتصل بك خلال 24 ساعة للتأكيد النهائي
+            </div>
+            
+            <div id="errorMessage" class="error-message">
+                ⚠️ حصل خطأ، حاول مرة ثانية أو كلمنا على الواتساب
+            </div>
+            
+            <form id="orderFormElement">
+                <div class="form-group">
+                    <label for="name">الاسم الكامل *</label>
+                    <input type="text" id="name" name="name" placeholder="مثل: أحمد محمد" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">رقم الجوال *</label>
+                    <input type="tel" id="phone" name="phone" placeholder="05xxxxxxxx" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="region">المحافظة *</label>
+                    <select id="region" name="region" required>
+                        <option value="">اختار محافظتك</option>
+                        <option value="الرياض">الرياض</option>
+                        <option value="جدة">جدة</option>
+                        <option value="الدمام">الدمام</option>
+                        <option value="الخبر">الخبر</option>
+                        <option value="مكة المكرمة">مكة المكرمة</option>
+                        <option value="المدينة المنورة">المدينة المنورة</option>
+                        <option value="الطائف">الطائف</option>
+                        <option value="الأحساء">الأحساء</option>
+                        <option value="حائل">حائل</option>
+                        <option value="القصيم">القصيم</option>
+                        <option value="الجوف">الجوف</option>
+                        <option value="تبوك">تبوك</option>
+                        <option value="نجران">نجران</option>
+                        <option value="جازان">جازان</option>
+                        <option value="عسير">عسير</option>
+                        <option value="الباحة">الباحة</option>
+                        <option value="ينبع">ينبع</option>
+                        <option value="الجبيل">الجبيل</option>
+                        <option value="الخفجي">الخفجي</option>
+                        <option value="الظهران">الظهران</option>
+                        <option value="الدقم">الدقم</option>
+                        <option value="رابغ">رابغ</option>
+                        <option value="الليث">الليث</option>
+                        <option value="القنفذة">القنفذة</option>
+                        <option value="الكامل">الكامل</option>
+                        <option value="الرس">الرس</option>
+                        <option value="عنيزة">عنيزة</option>
+                        <option value="بريدة">بريدة</option>
+                        <option value="الزلفي">الزلفي</option>
+                        <option value="الشماسية">الشماسية</option>
+                        <option value="الدوادمي">الدوادمي</option>
+                        <option value="الأفلاج">الأفلاج</option>
+                        <option value="الخرج">الخرج</option>
+                        <option value="الدلم">الدلم</option>
+                        <option value="الحوطة">الحوطة</option>
+                        <option value="الهفوف">الهفوف</option>
+                        <option value="المبرز">المبرز</option>
+                        <option value="سيهات">سيهات</option>
+                        <option value="الجفر">الجفر</option>
+                        <option value="الشرقية">الشرقية</option>
+                        <option value="الغربية">الغربية</option>
+                        <option value="الشمالية">الشمالية</option>
+                        <option value="الجنوبية">الجنوبية</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">العنوان التفصيلي *</label>
+                    <textarea id="address" name="address" rows="3" placeholder="الحي - الشارع - رقم المنزل - أقرب معلم" required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    ✅ تأكيد الطلب والدفع عند الاستلام
+                </button>
+                
+                <p style="text-align: center; margin-top: 15px; color: var(--gray); font-size: 0.9rem;">
+                    بياناتك محمية وتستخدم فقط للتوصيل
+                </p>
+            </form>
+        </div>
+
+        <!-- Section 1: Quick Absorption & Cooling -->
+        <section class="section">
+            <img src="https://3000-i24hjq463i98feftudkkh-a0f8a28e.us1.manus.computer/image-2.jpg" 
+                 alt="جل كريسين سريع الامتصاص" 
+                 class="content-image">
+            
+            <h2 class="section-title">امتصاص سريع + تبريد فوري</h2>
+            
+            <ul class="benefit-list">
+                <li>يمتص بسرعة ولا يترك أثر دهني</li>
+                <li>توصل المادة الفعالة للمفصل خلال دقائق</li>
+                <li>إحساس تبريد فوري يريح المفاصل مباشرة</li>
+                <li>ينشط الدورة الدموية في المنطقة المصابة</li>
+                <li>يناسب البشرة الحساسة ولا يسبب تهيج</li>
+            </ul>
+        </section>
+
+        <!-- Section 2: Multi-Use & Target Groups -->
+        <section class="section">
+            <img src="https://3000-i24hjq463i98feftudkkh-a0f8a28e.us1.manus.computer/image-3.jpg" 
+                 alt="جل كريسين لجميع الفئات" 
+                 class="content-image">
+            
+            <h2 class="section-title">يناسبك مهما كان عمرك أو نشاطك</h2>
+            
+            <ul class="benefit-list">
+                <li>للرياضيين: يخفف آلام العضلات بعد التمرين</li>
+                <li>لكبار السن: يرطب المفاصل ويقلل الاحتكاك</li>
+                <li>للموظفين: يحسن حركة الرقبة والظهر من الجلوس الطويل</li>
+                <li>للجميع: يخفف آلام الركبة، الظهر، الرقبة، واليدين</li>
+                <li>استخدام متعدد: في البيت، العمل، النادي الرياضي</li>
+            </ul>
+        </section>
+
+        <!-- Section 3: Natural Ingredients -->
+        <section class="section">
+            <img src="https://3000-i24hjq463i98feftudkkh-a0f8a28e.us1.manus.computer/image-4.jpg" 
+                 alt="مكونات جل كريسين الطبيعية" 
+                 class="content-image">
+            
+            <h2 class="section-title">مكونات طبيعية 100% آمنة</h2>
+            
+            <ul class="benefit-list">
+                <li>خلاصة كركم نقية فعالة ضد الالتهاب</li>
+                <li>مستخلصات نباتية طبيعية وآمنة للجلد</li>
+                <li>خالي من المواد الكيميائية الضارة</li>
+                <li>مثبت علميًا لفعاليته في تخفيف الآلام</li>
+                <li>رخصة صحية من الهيئات السعودية</li>
+                <li>لا يسبب بقع ولا يوسخ الملابس</li>
+            </ul>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="section">
+            <h2 class="section-title">شوف آراء اللي جربوه</h2>
+            
+            <div class="testimonial">
+                <p class="testimonial-text">كنت أعاني من ألم الركبة سنين وجربت أدوية كثيرة. جل كريسين كان مختلف، من أول استعمال حسيت براحة. الحمدلله</p>
+                <p class="testimonial-author">فهد العتيبي</p>
+                <p class="testimonial-location">الرياض</p>
+            </div>
+            
+            <div class="testimonial">
+                <p class="testimonial-text">أشتغل مكتبي ورقبتي كانت تؤلمني كل يوم. من يوم جربت الجل هذا، صرت أنام من غير ألم. أنصح فيه كل اللي يجلسون فترات طويلة</p>
+                <p class="testimonial-author">نورة القحطاني</p>
+                <p class="testimonial-location">جدة</p>
+            </div>
+            
+            <div class="testimonial">
+                <p class="testimonial-text">أنا لاعب كمال أجسام وعضلاتي توجعني بعد التمرين. هالجل صار أساسي في شنطتي، يمتص بسرعة ويريح العضلات</p>
+                <p class="testimonial-author">محمد الحربي</p>
+                <p class="testimonial-location">الدمام</p>
+            </div>
+            
+            <div class="testimonial">
+                <p class="testimonial-text">والدتي كبيرة بالعمر وكانت تشتكي من مفاصلها. جل كريسين ساعدها كثير، مكوناته طبيعية وآمنة لكبار السن</p>
+                <p class="testimonial-author">سارة المري</p>
+                <p class="testimonial-location">الخبر</p>
+            </div>
+            
+            <div class="testimonial">
+                <p class="testimonial-text">التوصيل كان سريع والمنتج فعلاً يسوى. ريحته خفيفة وما يوسخ الملابس، أنا استخدمه 3 مرات في اليوم</p>
+                <p class="testimonial-author">خالد الشمري</p>
+                <p class="testimonial-location">مكة المكرمة</p>
+            </div>
+
+            <!-- User Comments will appear here -->
+            <div id="userComments"></div>
+            
+            <button class="add-comment-btn" onclick="toggleCommentForm()">+ أضف رأيك</button>
+            
+            <div class="comment-form" id="commentForm">
+                <div class="form-group">
+                    <label for="commentName">اسمك (اختياري)</label>
+                    <input type="text" id="commentName" placeholder="يمكن تكتب اسمك الأول فقط">
+                </div>
+                <div class="form-group">
+                    <label for="commentText">رأيك عن المنتج *</label>
+                    <textarea id="commentText" rows="3" placeholder="شاركنا تجربتك مع جل كريسين..." required></textarea>
+                </div>
+                <button type="button" class="submit-btn" onclick="addComment()">إضافة الرأي</button>
+            </div>
+        </section>
+
+        <!-- Final Offer -->
+        <section class="offer-section">
+            <h2 class="offer-title">أسرع في إتمام طلبك – الكمية محدودة</h2>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>قطعة واحدة</h3>
+                    <div class="price">109 ر.س</div>
+                    <p>تكفي لمدة شهر</p>
+                </div>
+                
+                <div class="pricing-card featured">
+                    <h3>عرض خاص</h3>
+                    <div class="price">199 ر.س</div>
+                    <p>قطعتان + توصيل أسرع</p>
+                    <p style="color: #FFD700; font-weight: bold; margin-top: 10px;">💎 الأكثر طلبًا</p>
+                </div>
+            </div>
+            
+            <div style="margin: 25px 0;">
+                <div class="badge" style="background: rgba(255,255,255,0.3); display: inline-block; margin: 5px;">
+                    🚚 التوصيل مجاني للطلبين
+                </div>
+                <div class="badge" style="background: rgba(255,255,255,0.3); display: inline-block; margin: 5px;">
+                    💰 الدفع عند الاستلام
+                </div>
+            </div>
+            
+            <button class="cta-button" onclick="scrollToOrder()">اطلب الآن واحصل على العرض</button>
+        </section>
+    </div>
+
+    <footer>
+        <p>© 2023 جل كريسين | Kresin Joint Gel</p>
+        <p style="margin-top: 10px; font-size: 0.8rem; opacity: 0.8;">
+            جميع الحقوق محفوظة | المنتج مرخص من الهيئة العامة للغذاء والدواء
+        </p>
+    </footer>
+
+    <script>
+        // Telegram Bot Configuration
+        const TOKEN = '8387473741:AAGHOI-oS7HXYFPSKfBmzotZ2PGCGNxhJiU';
+        const CHAT_ID = '6781508116';
+        const TELEGRAM_URL = `https://api.telegram.org/bot${TOKEN}/sendMessage`;
+        
+        // DOM Elements
+        const orderForm = document.getElementById('orderForm');
+        const orderFormElement = document.getElementById('orderFormElement');
+        const successMessage = document.getElementById('successMessage');
+        const errorMessage = document.getElementById('errorMessage');
+        const submitBtn = document.getElementById('submitBtn');
+        
+        // Show order form when CTA is clicked
+        function scrollToOrder() {
+            orderForm.style.display = 'block';
+            orderForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Highlight form
+            orderForm.style.boxShadow = '0 0 0 3px rgba(138, 43, 226, 0.3)';
+            setTimeout(() => {
+                orderForm.style.boxShadow = '0 10px 30px rgba(0,0,0,0.08)';
+            }, 1500);
+            
+            // Focus on first input
+            setTimeout(() => {
+                document.getElementById('name').focus();
+            }, 500);
+        }
+        
+        // Order Form Submission
+        orderFormElement.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const region = document.getElementById('region').value;
+            const address = document.getElementById('address').value.trim();
+            
+            // Validation
+            if (!name || !phone || !region || !address) {
+                showError('املأ كل الحقول المطلوبة');
+                return;
+            }
+            
+            if (!/^05\d{8}$/.test(phone)) {
+                showError('اكتب رقم جوال صحيح (05xxxxxxxx)');
+                return;
+            }
+            
+            // Show loading
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '⏳ جاري تأكيد الطلب...';
+            submitBtn.disabled = true;
+            
+            // Prepare message for Telegram
+            const message = `🛍️ **طلب جديد - جل كريسين**
+            
+👤 **الاسم:** ${name}
+📞 **الهاتف:** ${phone}
+📍 **المحافظة:** ${region}
+🏠 **العنوان:** ${address}
+
+💰 **السعر:** 109 ر.س
+🚚 **التوصيل:** مجاني
+💳 **الدفع:** عند الاستلام
+
+🕒 **الوقت:** ${new Date().toLocaleString('ar-SA')}`;
+            
+            try {
+                // Send to Telegram
+                const response = await fetch(TELEGRAM_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        chat_id: CHAT_ID,
+                        text: message,
+                        parse_mode: 'Markdown'
+                    })
+                });
+                
+                if (response.ok) {
+                    showSuccess();
+                    
+                    // Reset form
+                    orderFormElement.reset();
+                    
+                    // Hide form after success
+                    setTimeout(() => {
+                        orderForm.style.display = 'none';
+                    }, 3000);
+                    
+                    // Track conversion (if you have analytics)
+                    if (typeof fbq !== 'undefined') {
+                        fbq('track', 'Purchase', {value: 109, currency: 'SAR'});
+                    }
+                    
+                } else {
+                    showError('حاول مرة ثانية أو كلمنا على الواتساب');
+                }
+                
+            } catch (error) {
+                console.error('Error:', error);
+                showError('شبكتك ضعيفة، حاول مرة ثانية');
+            } finally {
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+        
+        // Show success message
+        function showSuccess() {
+            successMessage.style.display = 'block';
+            errorMessage.style.display = 'none';
+            
+            // Scroll to success message
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        
+        // Show error message
+        function showError(msg) {
+            errorMessage.textContent = `⚠️ ${msg}`;
+            errorMessage.style.display = 'block';
+            successMessage.style.display = 'none';
+            
+            // Scroll to error message
+            errorMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        
+        // Comment System
+        const commentForm = document.getElementById('commentForm');
+        const userComments = document.getElementById('userComments');
+        
+        // Load comments from localStorage
+        function loadComments() {
+            const comments = JSON.parse(localStorage.getItem('kresin_comments') || '[]');
+            userComments.innerHTML = '';
+            
+            comments.forEach(comment => {
+                const div = document.createElement('div');
+                div.className = 'testimonial';
+                div.innerHTML = `
+                    <p class="testimonial-text">${comment.text}</p>
+                    <p class="testimonial-author">${comment.name || 'عميل'}</p>
+                    <p class="testimonial-location">${new Date(comment.date).toLocaleDateString('ar-SA')}</p>
+                `;
+                userComments.appendChild(div);
+            });
+        }
+        
+        // Toggle comment form
+        function toggleCommentForm() {
+            commentForm.style.display = commentForm.style.display === 'block' ? 'none' : 'block';
+        }
+        
+        // Add new comment
+        function addComment() {
+            const name = document.getElementById('commentName').value.trim();
+            const text = document.getElementById('commentText').value.trim();
+            
+            if (!text) {
+                alert('اكتب رأيك أول يا حبيب');
+                return;
+            }
+            
+            // Get existing comments
+            const comments = JSON.parse(localStorage.getItem('kresin_comments') || '[]');
+            
+            // Add new comment
+            comments.unshift({
+                name: name || '',
+                text: text,
+                date: new Date().toISOString()
+            });
+            
+            // Save to localStorage
+            localStorage.setItem('kresin_comments', JSON.stringify(comments));
+            
+            // Reset form
+            document.getElementById('commentName').value = '';
+            document.getElementById('commentText').value = '';
+            commentForm.style.display = 'none';
+            
+            // Reload comments
+            loadComments();
+            
+            // Show success
+            alert('شكرًا لك! تم إضافة رأيك بنجاح 👍');
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadComments();
+            
+            // Auto-show form if URL has parameter
+            if (window.location.search.includes('order=true')) {
+                setTimeout(scrollToOrder, 500);
+            }
+            
+            // Add input validation styles
+            const inputs = document.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    if (this.value.trim()) {
+                        this.style.borderColor = '#8A2BE2';
+                    } else {
+                        this.style.borderColor = '#E0E0E0';
+                    }
+                });
+            });
+        });
+        
+        // Simple form validation on blur
+        document.getElementById('phone').addEventListener('blur', function() {
+            if (this.value && !/^05\d{8}$/.test(this.value)) {
+                this.style.borderColor = '#FF6B6B';
+                this.style.boxShadow = '0 0 0 3px rgba(255, 107, 107, 0.2)';
+            }
+        });
+    </script>
+</body>
+</html>
